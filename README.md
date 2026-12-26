@@ -31,6 +31,25 @@ clinical accuracy.
 1. Sign in at [Vercel](https://vercel.com/) and choose **Add New → Project**.
 2. Import the GitHub repository `abdulrahmansarumo-hub/MedSafeAI`.
 3. Keep the detected **FastAPI** framework settings and deploy.
+4. Create a project at [Supabase](https://supabase.com/), then copy its project URL
+   and anon/publishable key from **Project Settings → API**.
+5. In **Vercel → Project → Settings → Environment Variables**, add:
+   - `SUPABASE_URL` — the Supabase project URL.
+   - `SUPABASE_ANON_KEY` — the Supabase anon/publishable key. Never use the
+     service-role key here.
+6. In **Supabase → Authentication → URL Configuration**, set the production
+   site URL to `https://med-safe-ai-five.vercel.app` and add
+   `http://localhost:8000` to the allowed redirect URLs for local development.
+   Then redeploy the Vercel project so it receives the environment variables.
 
 Vercel detects the ASGI app in `app.py` and installs dependencies from
-`requirements.txt`. No environment variables are required.
+`requirements.txt`. Users can create an account with email and password; if
+email confirmation is enabled in Supabase, they must confirm it before signing
+in. The interaction endpoint validates each session token with Supabase and
+rejects unauthenticated requests.
+
+## Local Supabase configuration
+
+Set `SUPABASE_URL` and `SUPABASE_ANON_KEY` in the local terminal environment
+before starting Uvicorn. Do not commit credentials or put a service-role key
+in the browser or repository.
